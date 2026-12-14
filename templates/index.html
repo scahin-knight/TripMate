@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TripMate AI — Travel Planner</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">✈</span>
+            <span>TripMate<span class="brand-ai"> AI</span></span>
+        </a>
+
+        <div class="nav-right">
+            <span class="system-status">
+                <span class="status-dot"></span>
+                All systems operational
+            </span>
+        </div>
+
+    </nav>
+
+
+    <main class="container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="eyebrow">
+                YOUR PERSONAL AI TRAVEL PLANNER
+            </div>
+
+            <h1>
+                Where would you<br>
+                like to go?
+            </h1>
+
+            <p>
+                Tell us your travel plans. Our AI agents will help you
+                discover flights, hotels and create your perfect itinerary.
+            </p>
+
+        </section>
+
+
+        <!-- INPUT CARD -->
+
+        <section class="planner">
+
+            <div class="planner-label">
+                <span>Plan your next trip</span>
+                <span class="powered">Powered by LangGraph</span>
+            </div>
+
+            <textarea
+                id="userInput"
+                placeholder="Example: Plan a 5-day trip to Japan from Chennai for 2 people under ₹1,00,000, including flights, hotels and sightseeing..."
+                maxlength="5000"
+            ></textarea>
+
+            <div class="input-footer">
+
+                <span class="input-hint">
+                    Be specific about your destination, budget and duration.
+                </span>
+
+                <button id="sendBtn" onclick="sendMessage()">
+
+                    <span id="btnText">
+                        Generate plan
+                    </span>
+
+                    <span id="btnLoader" class="loader hidden"></span>
+
+                    <span id="btnArrow">→</span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK PROMPTS -->
+
+        <section class="suggestions">
+
+            <span class="suggestion-label">TRY THESE</span>
+
+            <div class="suggestion-list">
+
+                <button onclick="setPrompt('Plan a 7-day Japan trip from Chennai for 2 people with flights, hotels and sightseeing.')">
+                    🇯🇵 Japan
+                </button>
+
+                <button onclick="setPrompt('Plan a 5-day Dubai trip from Chennai with flights, hotels and sightseeing.')">
+                    🇦🇪 Dubai
+                </button>
+
+                <button onclick="setPrompt('Plan a 7-day Thailand trip with budget hotels and sightseeing.')">
+                    🇹🇭 Thailand
+                </button>
+
+                <button onclick="setPrompt('Plan a budget-friendly weekend trip from Chennai.')">
+                    Weekend getaway
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOADING STATUS -->
+
+        <section id="loadingSection" class="loading-section hidden">
+
+            <div class="loading-indicator"></div>
+
+            <div>
+                <p class="loading-title">Creating your travel plan</p>
+                <p class="loading-description">
+                    Our agents are researching flights, hotels and destinations...
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ERROR -->
+
+        <section id="errorBox" class="error-box hidden"></section>
+
+
+        <!-- RESULTS -->
+
+        <section id="resultSection" class="result-section hidden">
+
+            <div class="result-header">
+
+                <div>
+                    <span class="result-eyebrow">YOUR PERSONALIZED PLAN</span>
+                    <h2>Your travel itinerary</h2>
+                    <p id="threadInfo">Your conversation</p>
+                </div>
+
+                <div class="result-actions">
+
+                    <button class="action-btn copy-btn" onclick="copyResult()">
+                        Copy
+                    </button>
+
+                    <button class="action-btn download-btn" onclick="downloadPDF()">
+                        ↓ PDF
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div id="pdfContent" class="pdf-content">
+
+                <div class="pdf-heading">
+                    <span>TRIPMATE AI</span>
+                    <h1>Your Travel Plan</h1>
+                </div>
+
+                <div id="resultBox" class="result-box"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER INFO -->
+
+        <section class="features">
+
+            <div class="feature">
+                <span class="feature-icon">✈</span>
+                <div>
+                    <h3>Flight discovery</h3>
+                    <p>Explore flight options</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">⌂</span>
+                <div>
+                    <h3>Hotel research</h3>
+                    <p>Discover accommodation</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">✧</span>
+                <div>
+                    <h3>Smart itinerary</h3>
+                    <p>Personalized trip planning</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>TripMate AI · Built with FastAPI, LangGraph, Gemini and PostgreSQL</p>
+    </footer>
+
+
+    <!-- Libraries -->
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
